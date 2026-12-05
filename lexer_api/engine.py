@@ -64,6 +64,7 @@ LANGUAGE_RULES = {
     },
 }
 
+
 class LexicalAnalyzer:
     def __init__(self, language: str):
         lang = language.lower().strip()
@@ -71,6 +72,14 @@ class LexicalAnalyzer:
             raise ValueError(f"Unsupported language '{language}'. Choose from: c, cpp, python.")
         self.language = lang
         self.rules = LANGUAGE_RULES[lang]
+
+        reserved = "|".join(
+            sorted(
+                self.rules["keywords"] | self.rules["booleans"] | self.rules["null_literals"],
+                key=len,
+                reverse=True,
+            )
+        )
 
         patterns = [
             ("COMMENT", self.rules["comment"]),
@@ -88,6 +97,7 @@ class LexicalAnalyzer:
             ("ARITHMETIC_OP", r"[+\-*/%]"),
             ("ELLIPSIS", r"\.\.\."),
             ("DELIMITER", r"[(){}\[\],;:.\\]"),
+            ("FUNCTION", rf"(?!(?:{reserved})\b)[a-zA-Z_][a-zA-Z0-9_]*[ \t]*\([^()]*\)"),
             ("IDENTIFIER", r"[a-zA-Z_][a-zA-Z0-9_]*"),
             ("NEWLINE", r"\n"),
             ("WHITESPACE", r"[ \t\r]+"),
