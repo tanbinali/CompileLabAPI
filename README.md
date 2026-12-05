@@ -164,11 +164,3 @@ Returned when `language` is unsupported or `code` is empty:
 * [ ] **Stages 03–06:** Semantic analyzer, Intermediate Representation (IR), optimization passes, and machine code generation.
 
 ---
-
-## Author
-
-Developed by **MD. Tanbin Ali** — [Portfolio](https://mdtanbinali-portfolio.vercel.app)
-
-```
-
-```
