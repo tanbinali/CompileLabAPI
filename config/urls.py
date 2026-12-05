@@ -5,6 +5,5 @@ from django.views.generic import RedirectView
 
 urlpatterns = [
     path("", RedirectView.as_view(url="/api/tokenize/", permanent=False)),
-    path("admin/", admin.site.urls),
     path("api/", include("lexer_api.urls")),
 ]
